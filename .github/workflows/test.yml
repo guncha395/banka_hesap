@@ -1,0 +1,21 @@
+name: Java Test
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK kur
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Kodu derle
+        run: javac Ana.java
+
+      - name: Kodu çalıştır
+        run: java Ana
